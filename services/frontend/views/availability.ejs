@@ -1,0 +1,117 @@
+<div class="availability-page">
+    <div class="page-header">
+        <h1>Verfügbarkeit</h1>
+        <p>Wähle einen freien Termin und buche direkt online.</p>
+    </div>
+
+    <div class="avail-layout">
+        <div class="calendar-wrap">
+            <div class="calendar-nav">
+                <button class="btn-outline cal-prev" onclick="changeMonth(-1)">&#8592;</button>
+                <span id="calMonthLabel" class="cal-month-label"></span>
+                <button class="btn-outline cal-next" onclick="changeMonth(1)">&#8594;</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <div class="cal-weekdays">
+                    <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+                </div>
+                <div class="cal-days" id="calDays"></div>
+            </div>
+
+            <div class="cal-legend">
+                <span class="leg-item"><span class="leg-dot avail"></span> Verfügbar</span>
+                <span class="leg-item"><span class="leg-dot booked"></span> Bereits vergeben</span>
+                <span class="leg-item"><span class="leg-dot past"></span> Vergangen</span>
+            </div>
+        </div>
+
+        <div class="avail-info">
+            <h2>Fuchsbau buchen</h2>
+            <p>Klicke auf einen grünen Tag, um direkt zur Buchung zu gelangen. Das Datum wird automatisch vorausgefüllt.</p>
+            <div class="avail-details">
+                <div class="avail-detail-row"><span>📍</span><span>Wilhelmstraße 94, 72764 Reutlingen, 1. OG</span></div>
+                <div class="avail-detail-row"><span>👥</span><span>Bis zu 199 Personen</span></div>
+                <div class="avail-detail-row"><span>💶</span><span>Ab 1.200 € Grundmiete</span></div>
+                <div class="avail-detail-row"><span>♿</span><span>Barrierefrei (Personenaufzug)</span></div>
+            </div>
+            <a href="/konfigurator" class="btn-accent btn-block" style="margin-top:1.5rem">Zum Konfigurator</a>
+            <a href="/anfahrt" class="btn-outline btn-block" style="margin-top:0.75rem">Anfahrt ansehen</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentYear  = new Date().getFullYear();
+    let currentMonth = new Date().getMonth() + 1;
+    let bookedDates  = new Set();
+    const today      = new Date().toISOString().split('T')[0];
+
+    const MONTHS_DE = ['Januar','Februar','März','April','Mai','Juni',
+                       'Juli','August','September','Oktober','November','Dezember'];
+
+    async function loadMonth(year, month) {
+        try {
+            const r = await fetch(`/api/configurator/bookings/availability?year=${year}&month=${month}`);
+            if (r.ok) {
+                const data = await r.json();
+                bookedDates = new Set(data.booked || []);
+            }
+        } catch (e) {
+            bookedDates = new Set();
+        }
+        renderCalendar(year, month);
+    }
+
+    function renderCalendar(year, month) {
+        document.getElementById('calMonthLabel').textContent =
+            `${MONTHS_DE[month - 1]} ${year}`;
+
+        const container = document.getElementById('calDays');
+        container.innerHTML = '';
+
+        const firstDay = new Date(year, month - 1, 1).getDay(); // 0=So, 1=Mo ...
+        const offset   = firstDay === 0 ? 6 : firstDay - 1;     // Montag = 0
+        const daysInMonth = new Date(year, month, 0).getDate();
+
+        // Leerfelder vor dem 1.
+        for (let i = 0; i < offset; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'cal-day empty';
+            container.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const pad      = (n) => String(n).padStart(2, '0');
+            const dateStr  = `${year}-${pad(month)}-${pad(d)}`;
+            const isPast   = dateStr < today;
+            const isBooked = bookedDates.has(dateStr);
+
+            const cell = document.createElement('div');
+            cell.textContent = d;
+
+            if (isPast) {
+                cell.className = 'cal-day past';
+            } else if (isBooked) {
+                cell.className = 'cal-day booked';
+                cell.title = 'Bereits vergeben';
+            } else {
+                cell.className = 'cal-day available';
+                cell.title = 'Verfügbar – klicken zum Buchen';
+                cell.onclick = () => {
+                    window.location.href = `/konfigurator?date=${dateStr}`;
+                };
+            }
+            container.appendChild(cell);
+        }
+    }
+
+    function changeMonth(dir) {
+        currentMonth += dir;
+        if (currentMonth > 12) { currentMonth = 1; currentYear++; }
+        if (currentMonth < 1)  { currentMonth = 12; currentYear--; }
+        loadMonth(currentYear, currentMonth);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => loadMonth(currentYear, currentMonth));
+</script>

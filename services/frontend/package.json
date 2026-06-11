@@ -1,0 +1,15 @@
+{
+  "name": "eventforum-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend-BFF — EJS-Templates, Cookie-Session, Proxy zu lb-backend",
+  "main": "src/app.js",
+  "scripts": { "start": "node src/app.js" },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "http-proxy-middleware": "^3.0.3"
+  }
+}

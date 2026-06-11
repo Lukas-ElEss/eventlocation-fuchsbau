@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0d0d0d"/>
+  <!-- Boden -->
+  <rect x="0" y="400" width="800" height="200" fill="#111"/>
+  <!-- Sofa-Silhouetten -->
+  <rect x="100" y="300" width="260" height="100" fill="#1a1a1a" rx="8"/>
+  <rect x="100" y="290" width="260" height="30" fill="#222" rx="4"/>
+  <rect x="90" y="300" width="20" height="100" fill="#1e1e1e" rx="4"/>
+  <rect x="350" y="300" width="20" height="100" fill="#1e1e1e" rx="4"/>
+  <!-- Stehlampe -->
+  <line x1="600" y1="180" x2="600" y2="400" stroke="#333" stroke-width="4"/>
+  <ellipse cx="600" cy="185" rx="40" ry="15" fill="#e8a838" opacity="0.4"/>
+  <circle cx="600" cy="185" r="30" fill="#e8a838" opacity="0.1"/>
+  <!-- Lichteffekte -->
+  <circle cx="400" cy="100" r="120" fill="#e8a838" opacity="0.04"/>
+  <!-- Text -->
+  <text x="400" y="490" font-family="Georgia, serif" font-size="36" fill="#e8a838" text-anchor="middle">Lounge</text>
+  <text x="400" y="530" font-family="Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">Fuchsbau Reutlingen</text>
+</svg>

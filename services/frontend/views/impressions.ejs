@@ -1,0 +1,99 @@
+<div class="impressions-page">
+    <div class="page-header">
+        <h1>Impressionen</h1>
+        <p>Entdecken Sie den Fuchsbau in Bildern und Videos.</p>
+    </div>
+
+    <!-- Bildergalerie -->
+    <% const images = assets?.categories?.image || []; %>
+    <% if (images.length) { %>
+    <section class="gallery-section">
+        <h2 class="section-title">Galerie</h2>
+        <div class="impressions-grid">
+            <% images.forEach(img => { %>
+            <div class="impression-card" onclick="openLightbox('<%= img.url %>', '<%= img.title %>')">
+                <img src="<%= img.url %>" alt="<%= img.title %>" loading="lazy">
+                <div class="impression-overlay">
+                    <span><%= img.title %></span>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- Videos -->
+    <% const videos = assets?.categories?.video || []; %>
+    <% const youtubeVideos = videos.filter(v => v.source === 'youtube'); %>
+    <% const localVideos   = videos.filter(v => v.source === 'minio'); %>
+
+    <% if (youtubeVideos.length) { %>
+    <section class="video-section">
+        <h2 class="section-title">Videos</h2>
+        <div class="videos-grid">
+            <% youtubeVideos.forEach(video => { %>
+            <div class="video-card">
+                <div class="video-embed">
+                    <iframe src="<%= video.url %>"
+                            title="<%= video.title %>"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <h3><%= video.title %></h3>
+                    <% if (video.description) { %><p><%= video.description %></p><% } %>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+    <% } %>
+
+    <% if (localVideos.length) { %>
+    <section class="video-section">
+        <h2 class="section-title">Reutlingen</h2>
+        <div class="videos-grid">
+            <% localVideos.forEach(video => { %>
+            <div class="video-card">
+                <div class="video-embed">
+                    <video controls preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+                        <source src="/api/media/assets/<%= video.url %>" type="video/webm">
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h3><%= video.title %></h3>
+                    <% if (video.description) { %><p><%= video.description %></p><% } %>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+    <% } %>
+
+    <% if (!images.length && !videos.length) { %>
+    <div class="empty-state">
+        <p>Keine Impressionen verfügbar.</p>
+    </div>
+    <% } %>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+</div>
+
+<script>
+    function openLightbox(src, caption) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxCaption').textContent = caption;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>

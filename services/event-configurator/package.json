@@ -1,0 +1,14 @@
+{
+  "name": "event-configurator-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-Konfigurator — Säle, Pakete, Redis-Sessions, MySQL-Buchungen",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.11.4",
+    "minio": "^8.0.2",
+    "redis": "^4.7.0"
+  }
+}

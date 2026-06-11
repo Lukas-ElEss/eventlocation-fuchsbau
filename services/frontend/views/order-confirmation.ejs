@@ -1,0 +1,30 @@
+<div class="confirmation-page">
+    <div class="confirmation-card">
+        <div class="confirmation-icon">✓</div>
+        <h1>Bestellung eingegangen!</h1>
+        <p class="confirmation-subtitle">
+            Vielen Dank, <strong><%= order.customerName %></strong>!<br>
+            Ihre Bestellung wurde erfolgreich aufgegeben.
+        </p>
+        <div class="confirmation-details">
+            <div class="detail-row">
+                <span class="detail-label">Bestellnummer</span>
+                <span class="detail-value">#<%= String(order.orderId).padStart(6, '0') %></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Artikel</span>
+                <span class="detail-value"><%= order.itemCount %> Artikel</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Gesamtbetrag</span>
+                <span class="detail-value accent">
+                    <%= Number(order.totalAmount).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %>
+                </span>
+            </div>
+        </div>
+        <div class="confirmation-actions">
+            <a href="/shop" class="btn-outline">Weiter einkaufen</a>
+            <a href="/" class="btn-accent">Zur Startseite</a>
+        </div>
+    </div>
+</div>

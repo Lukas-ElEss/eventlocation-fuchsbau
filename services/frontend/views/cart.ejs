@@ -1,0 +1,58 @@
+<div class="cart-page">
+    <div class="page-header">
+        <h1>Warenkorb</h1>
+    </div>
+
+    <% if (!cart.items || !cart.items.length) { %>
+    <div class="empty-state">
+        <p>Dein Warenkorb ist leer.</p>
+        <a href="/shop" class="btn-accent">Zum Shop</a>
+    </div>
+    <% } else { %>
+    <div class="cart-table-wrap">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Produkt</th>
+                    <th>Preis</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cartTableBody">
+                <% cart.items.forEach((item, i) => { %>
+                <tr>
+                    <td class="cart-item-cell">
+                        <% if (item.imageUrl) { %>
+                            <img src="<%= item.imageUrl %>" alt="<%= item.name %>" class="cart-thumb">
+                        <% } %>
+                        <span><%= item.name %></span>
+                    </td>
+                    <td><%= Number(item.price).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %></td>
+                    <td>
+                        <button class="btn-remove" onclick="removeFromCartAndReload(<%= i %>)">
+                            &times;
+                        </button>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2" class="cart-total-label">Gesamt</td>
+                    <td class="cart-total-value">
+                        <%= Number(cart.total).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+        <a href="/kasse" class="btn-accent btn-block" style="margin-top:2rem">Zur Kasse</a>
+    </div>
+    <% } %>
+</div>
+
+<script>
+    async function removeFromCartAndReload(index) {
+        await removeFromCart(index);
+        window.location.reload();
+    }
+</script>

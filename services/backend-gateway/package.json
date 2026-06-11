@@ -1,0 +1,12 @@
+{
+  "name": "eventforum-backend-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API-Gateway — Reverse Proxy zu den 5 Microservice-Load-Balancern",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": {
+    "express": "^5.2.1",
+    "http-proxy-middleware": "^3.0.3"
+  }
+}

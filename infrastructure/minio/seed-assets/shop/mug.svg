@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#141414"/>
+  <rect x="130" y="150" width="160" height="170" rx="10" fill="#1e1e1e" stroke="#e8a838" stroke-width="2"/>
+  <!-- Handle -->
+  <path d="M290,185 Q340,185 340,235 Q340,285 290,285" fill="none" stroke="#e8a838" stroke-width="8" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M170,135 Q175,115 170,100" fill="none" stroke="#e8a838" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M200,130 Q205,110 200,95" fill="none" stroke="#e8a838" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M230,135 Q235,115 230,100" fill="none" stroke="#e8a838" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <!-- Logo -->
+  <text x="210" y="245" text-anchor="middle" fill="#e8a838" font-family="Arial" font-size="18" font-weight="bold" letter-spacing="1">FB</text>
+  <text x="200" y="375" text-anchor="middle" fill="#888" font-family="Arial" font-size="12">Tasse · 12,99 €</text>
+</svg>

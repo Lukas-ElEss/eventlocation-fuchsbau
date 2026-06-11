@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0a0805"/>
+  <!-- Bar-Rückwand -->
+  <rect x="0" y="0" width="800" height="300" fill="#111"/>
+  <!-- Regale -->
+  <rect x="0" y="60" width="800" height="8" fill="#222"/>
+  <rect x="0" y="140" width="800" height="8" fill="#222"/>
+  <rect x="0" y="220" width="800" height="8" fill="#222"/>
+  <!-- Flaschen-Silhouetten -->
+  <rect x="60" y="75" width="18" height="60" fill="#1a3a1a" rx="3"/>
+  <rect x="100" y="80" width="16" height="55" fill="#2a1a0a" rx="3"/>
+  <rect x="140" y="70" width="20" height="65" fill="#1a1a2a" rx="3"/>
+  <rect x="185" y="78" width="15" height="57" fill="#2a0a0a" rx="3"/>
+  <rect x="360" y="72" width="18" height="63" fill="#e8a838" opacity="0.3" rx="3"/>
+  <rect x="400" y="76" width="16" height="59" fill="#1a3a1a" rx="3"/>
+  <rect x="440" y="68" width="20" height="67" fill="#2a1a0a" rx="3"/>
+  <rect x="600" y="74" width="18" height="61" fill="#1a1a2a" rx="3"/>
+  <rect x="640" y="79" width="16" height="56" fill="#2a0a0a" rx="3"/>
+  <!-- Beleuchtung -->
+  <rect x="0" y="0" width="800" height="5" fill="#e8a838" opacity="0.4"/>
+  <rect x="0" y="55" width="800" height="3" fill="#e8a838" opacity="0.2"/>
+  <circle cx="200" cy="30" r="15" fill="#e8a838" opacity="0.15"/>
+  <circle cx="400" cy="30" r="15" fill="#e8a838" opacity="0.15"/>
+  <circle cx="600" cy="30" r="15" fill="#e8a838" opacity="0.15"/>
+  <!-- Bartheke -->
+  <rect x="0" y="300" width="800" height="60" fill="#1a1208" rx="2"/>
+  <rect x="0" y="295" width="800" height="10" fill="#e8a838" opacity="0.3"/>
+  <!-- Hocker -->
+  <circle cx="150" cy="420" r="35" fill="#1e1e1e"/>
+  <rect x="140" y="360" width="20" height="60" fill="#1a1a1a"/>
+  <circle cx="400" cy="420" r="35" fill="#1e1e1e"/>
+  <rect x="390" y="360" width="20" height="60" fill="#1a1a1a"/>
+  <circle cx="650" cy="420" r="35" fill="#1e1e1e"/>
+  <rect x="640" y="360" width="20" height="60" fill="#1a1a1a"/>
+  <text x="400" y="510" font-family="Georgia, serif" font-size="36" fill="#e8a838" text-anchor="middle">Bar</text>
+  <text x="400" y="550" font-family="Arial, sans-serif" font-size="14" fill="#555" text-anchor="middle">Fuchsbau Reutlingen · Getränke &amp; Barservice</text>
+</svg>

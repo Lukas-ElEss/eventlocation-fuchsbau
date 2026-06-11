@@ -1,0 +1,13 @@
+{
+  "name": "eventforum-media-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Media-Microservice — Impressionen: Bilder aus MinIO, YouTube-Embeds aus MySQL",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.11.4",
+    "minio": "^8.0.2"
+  }
+}

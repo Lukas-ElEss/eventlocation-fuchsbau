@@ -1,0 +1,54 @@
+<div class="shop-page">
+    <div class="page-header">
+        <h1>Merchandise-Shop</h1>
+        <p>Exklusive Fuchsbau-Artikel für Fans und Gäste.</p>
+    </div>
+
+    <% const categories = [...new Set(products.map(p => p.category))]; %>
+    <% categories.forEach(cat => { %>
+    <section class="shop-category">
+        <h2 class="category-title"><%= cat %></h2>
+        <div class="products-grid">
+            <% products.filter(p => p.category === cat).forEach(product => { %>
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <% if (product.imageUrl) { %>
+                        <img src="<%= product.imageUrl %>" alt="<%= product.name %>" loading="lazy">
+                    <% } else { %>
+                        <div class="product-img-placeholder">🛍️</div>
+                    <% } %>
+                </div>
+                <div class="product-info">
+                    <h3><%= product.name %></h3>
+                    <p class="product-desc"><%= product.description %></p>
+                    <div class="product-footer">
+                        <span class="product-price">
+                            <%= Number(product.price).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %>
+                        </span>
+                        <% if (product.stock > 0) { %>
+                            <button class="btn-accent btn-sm"
+                                    onclick="addToCart(
+                                        '<%= product.id %>',
+                                        '<%= product.name.replace(/'/g, "\\'") %>',
+                                        <%= product.price %>,
+                                        '<%= product.imageUrl || '' %>'
+                                    )">
+                                In den Warenkorb
+                            </button>
+                        <% } else { %>
+                            <span class="out-of-stock">Ausverkauft</span>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+    <% }) %>
+
+    <% if (!products.length) { %>
+    <div class="empty-state">
+        <p>Keine Produkte verfügbar.</p>
+    </div>
+    <% } %>
+</div>

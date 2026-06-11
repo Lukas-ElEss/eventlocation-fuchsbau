@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuchsbau Reutlingen</title>
+    <link rel="stylesheet" href="/css/mainlayout.css">
+    <link rel="stylesheet" href="/css/landingpage.css">
+    <link rel="stylesheet" href="/css/configurator.css">
+    <link rel="stylesheet" href="/css/webshop.css">
+    <link rel="stylesheet" href="/css/impressions.css">
+    <link rel="stylesheet" href="/css/availability.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="/" class="site-logo">Fuchs<span>bau</span></a></li>
+            <div class="nav-links">
+                <li><a href="/konfigurator">Event buchen</a></li>
+                <li><a href="/verfuegbarkeit">Verfügbarkeit</a></li>
+                <li><a href="/shop">Shop</a></li>
+                <li><a href="/impressionen">Impressionen</a></li>
+                <li><a href="/anfahrt">Anfahrt</a></li>
+            </div>
+            <li class="cart-nav-item" onclick="toggleCart()">
+                <span>Warenkorb</span>
+                <span id="global-cart-count" class="cart-badge">0</span>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <%- body %>
+</main>
+
+<!-- Warenkorb-Popup -->
+<div id="globalCartPopup" class="cart-popup">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2>Warenkorb</h2>
+            <span class="cart-close" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="globalCartItemsList"></div>
+        <div id="globalCartFooter" class="cart-footer">
+            <p class="cart-total">Gesamt: <span id="globalCartTotal">0,00 €</span></p>
+            <a href="/kasse" class="btn-accent btn-block">Zur Kasse</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <span class="footer-logo">Fuchsbau Reutlingen</span>
+        <div class="footer-address">Wilhelmstraße 94 · 1. OG · 72764 Reutlingen</div>
+        <span>&copy; 2026 · Fuchsbau Event GbR</span>
+    </div>
+</footer>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('fb_cart') || '[]');
+
+    async function syncCart() {
+        try {
+            const r = await fetch('/cart/status');
+            if (r.ok) {
+                const data = await r.json();
+                cart = data.items || [];
+                updateCartUI();
+            }
+        } catch (e) { /* offline fallback */ }
+    }
+
+    async function addToCart(id, name, price, imageUrl) {
+        cart.push({ id, name, price: parseFloat(price), imageUrl: imageUrl || '' });
+        updateCartUI();
+        try {
+            const r = await fetch('/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, name, price: parseFloat(price), imageUrl }),
+            });
+            if (r.ok) { const d = await r.json(); cart = d.cart.items || []; updateCartUI(); }
+        } catch (e) { console.error('[cart] add error:', e); }
+    }
+
+    async function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+        try {
+            const r = await fetch('/cart/remove', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ index }),
+            });
+            if (r.ok) { const d = await r.json(); cart = d.cart.items || []; updateCartUI(); }
+        } catch (e) { console.error('[cart] remove error:', e); }
+    }
+
+    function updateCartUI() {
+        localStorage.setItem('fb_cart', JSON.stringify(cart));
+        document.getElementById('global-cart-count').textContent = cart.length;
+        const list   = document.getElementById('globalCartItemsList');
+        const footer = document.getElementById('globalCartFooter');
+        const total  = document.getElementById('globalCartTotal');
+        list.innerHTML = '';
+        let sum = 0;
+        if (!cart.length) {
+            list.innerHTML = '<p class="cart-empty">Dein Warenkorb ist leer.</p>';
+            footer.style.display = 'none';
+            return;
+        }
+        footer.style.display = 'block';
+        cart.forEach((item, i) => {
+            sum += item.price;
+            const d = document.createElement('div');
+            d.className = 'cart-item';
+            d.innerHTML = `
+                <div class="cart-item-info">
+                    ${item.imageUrl ? `<img src="${item.imageUrl}" class="cart-item-img" alt="">` : '<div class="cart-item-img"></div>'}
+                    <span>${item.name}</span>
+                </div>
+                <div class="cart-item-right">
+                    <span>${item.price.toLocaleString('de-DE',{style:'currency',currency:'EUR'})}</span>
+                    <span class="cart-item-remove" onclick="removeFromCart(${i})">&times;</span>
+                </div>`;
+            list.appendChild(d);
+        });
+        total.textContent = sum.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+    }
+
+    function toggleCart() {
+        const p = document.getElementById('globalCartPopup');
+        p.style.display = p.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { updateCartUI(); syncCart(); });
+</script>
+</body>
+</html>

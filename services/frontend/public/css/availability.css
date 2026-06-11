@@ -1,0 +1,184 @@
+/* ===== VERFÜGBARKEIT / BUCHUNGSKALENDER ===== */
+
+.availability-page { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+.avail-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+    align-items: start;
+}
+@media (max-width: 800px) { .avail-layout { grid-template-columns: 1fr; } }
+
+/* --- Kalender --- */
+.calendar-wrap {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+.cal-month-label {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.cal-prev, .cal-next {
+    padding: 0.35rem 0.75rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+}
+.cal-weekdays span {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0.4rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform 0.15s, background 0.15s;
+}
+.cal-day.empty { background: transparent; }
+.cal-day.past {
+    color: #333;
+    background: transparent;
+    cursor: not-allowed;
+}
+.cal-day.available {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    cursor: pointer;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+}
+.cal-day.available:hover {
+    background: rgba(34, 197, 94, 0.25);
+    transform: scale(1.1);
+}
+.cal-day.booked {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    cursor: not-allowed;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    text-decoration: line-through;
+}
+
+/* Legende */
+.cal-legend {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.leg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.leg-dot.avail  { background: #4ade80; }
+.leg-dot.booked { background: #f87171; }
+.leg-dot.past   { background: #333; }
+
+/* --- Info-Panel --- */
+.avail-info {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    position: sticky;
+    top: 100px;
+}
+.avail-info h2 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+.avail-info > p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+
+.avail-details { display: flex; flex-direction: column; gap: 0.6rem; }
+.avail-detail-row {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    align-items: flex-start;
+}
+.avail-detail-row span:first-child { flex-shrink: 0; }
+
+/* ===== ANFAHRT ===== */
+
+.location-page { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+.location-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+}
+@media (max-width: 800px) { .location-layout { grid-template-columns: 1fr; } }
+
+.map-wrap {
+    height: 480px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.info-block {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.info-block:first-child { padding-top: 0; }
+.info-block:last-of-type { border-bottom: none; }
+.info-block h2 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--accent); }
+.info-block p  { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+.location-link { color: var(--accent); text-decoration: none; }
+.location-link:hover { text-decoration: underline; }
+
+.map-hint {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}

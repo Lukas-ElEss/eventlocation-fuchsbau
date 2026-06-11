@@ -1,0 +1,238 @@
+<div class="config-page">
+    <div class="config-header">
+        <h1>Fuchsbau buchen</h1>
+        <p>Konfigurieren Sie Ihr Event in der Wilhelmstraße 94, 72764 Reutlingen, 1. OG. &nbsp;·&nbsp; <a href="/verfuegbarkeit" class="config-avail-link">Verfügbarkeit prüfen ↗</a></p>
+    </div>
+
+    <!-- SCHRITT 1: Venue-Info (wird automatisch ausgewählt) -->
+    <section class="config-section">
+        <h2 class="config-step-title"><span class="step-num">1</span> Ihre Location</h2>
+        <div class="halls-grid">
+            <% halls.forEach(hall => { %>
+            <div class="hall-card" data-id="<%= hall.id %>"
+                 data-name="<%= hall.name %>"
+                 data-price="<%= hall.basePrice %>">
+                <div class="hall-img-wrap">
+                    <% if (hall.imageUrl) { %>
+                        <img src="<%= hall.imageUrl %>" alt="<%= hall.name %>" loading="lazy">
+                    <% } else { %>
+                        <div class="hall-img-placeholder">🦊</div>
+                    <% } %>
+                </div>
+                <div class="hall-info">
+                    <h3><%= hall.name %></h3>
+                    <p class="hall-meta">
+                        👥 bis <%= hall.capacity %> Personen &nbsp;·&nbsp; 📐 <%= hall.areaSqm %> m²
+                    </p>
+                    <p class="hall-desc"><%= hall.description %></p>
+                    <p class="hall-price">Grundmiete: <%= Number(hall.basePrice).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %></p>
+                </div>
+                <div class="hall-select-indicator">✓ Ausgewählt</div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <!-- SCHRITT 2: Leistungen zubuchenbuchen -->
+    <section class="config-section" id="modulesSection">
+        <h2 class="config-step-title"><span class="step-num">2</span> Leistungen zubuchen</h2>
+
+        <div class="modules-grid">
+            <% if (options.catering.length) { %>
+            <div class="module-group">
+                <h3>🍻 Bar & Catering</h3>
+                <% options.catering.forEach(pkg => { %>
+                <label class="module-item">
+                    <input type="checkbox" value="<%= pkg.id %>"
+                           data-type="catering" data-name="<%= pkg.name %>" data-price="<%= pkg.price %>"
+                           onchange="updateTotal()">
+                    <div class="module-content">
+                        <span class="module-name"><%= pkg.name %></span>
+                        <span class="module-desc"><%= pkg.description %></span>
+                        <span class="module-price">+&nbsp;<%= Number(pkg.price).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %></span>
+                    </div>
+                </label>
+                <% }) %>
+            </div>
+            <% } %>
+
+            <% if (options.tech.length) { %>
+            <div class="module-group">
+                <h3>🎶 Technik</h3>
+                <% options.tech.forEach(pkg => { %>
+                <label class="module-item">
+                    <input type="checkbox" value="<%= pkg.id %>"
+                           data-type="tech" data-name="<%= pkg.name %>" data-price="<%= pkg.price %>"
+                           onchange="updateTotal()">
+                    <div class="module-content">
+                        <span class="module-name"><%= pkg.name %></span>
+                        <span class="module-desc"><%= pkg.description %></span>
+                        <span class="module-price">+&nbsp;<%= Number(pkg.price).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %></span>
+                    </div>
+                </label>
+                <% }) %>
+            </div>
+            <% } %>
+
+            <% if (options.services.length) { %>
+            <div class="module-group">
+                <h3>⭐ Services</h3>
+                <% options.services.forEach(pkg => { %>
+                <label class="module-item">
+                    <input type="checkbox" value="<%= pkg.id %>"
+                           data-type="service" data-name="<%= pkg.name %>" data-price="<%= pkg.price %>"
+                           onchange="updateTotal()">
+                    <div class="module-content">
+                        <span class="module-name"><%= pkg.name %></span>
+                        <span class="module-desc"><%= pkg.description %></span>
+                        <span class="module-price">+&nbsp;<%= Number(pkg.price).toLocaleString('de-DE', {style:'currency',currency:'EUR'}) %></span>
+                    </div>
+                </label>
+                <% }) %>
+            </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- LIVE-PREISÜBERSICHT -->
+    <div class="price-bar" id="priceBar">
+        <div class="price-bar-inner">
+            <span id="priceSummary" class="price-summary"></span>
+            <span class="price-total">Gesamt: <strong id="liveTotal">0,00 €</strong></span>
+        </div>
+    </div>
+
+    <!-- SCHRITT 3: Buchungsformular -->
+    <section class="config-section" id="bookingSection">
+        <h2 class="config-step-title"><span class="step-num">3</span> Buchungsdaten eingeben</h2>
+        <form id="bookingForm" action="/buchung" method="POST" class="booking-form">
+            <input type="hidden" name="hallId"     id="fHallId">
+            <input type="hidden" name="totalPrice" id="fTotalPrice">
+            <input type="hidden" name="items"      id="fItems">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Veranstaltungsdatum *</label>
+                    <input type="date" name="eventDate" id="eventDateInput" required min="<%= new Date().toISOString().split('T')[0] %>">
+                    <span id="dateWarning" class="date-warning" style="display:none">⚠ Dieser Termin ist bereits vergeben.</span>
+                </div>
+                <div class="form-group">
+                    <label>Uhrzeit *</label>
+                    <input type="time" name="eventTime" required value="18:00">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name / Firma *</label>
+                    <input type="text" name="customerName" required placeholder="Max Mustermann">
+                </div>
+                <div class="form-group">
+                    <label>E-Mail *</label>
+                    <input type="email" name="customerEmail" required placeholder="max@example.com">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" name="customerPhone" placeholder="+49 7121 …">
+                </div>
+                <div class="form-group">
+                    <label>Adresse</label>
+                    <input type="text" name="customerAddress" placeholder="Musterstraße 1, 72764 Reutlingen">
+                </div>
+            </div>
+            <button type="submit" class="btn-accent btn-block" id="submitBooking">
+                Jetzt verbindlich buchen
+            </button>
+        </form>
+    </section>
+</div>
+
+<script>
+    let selectedHall = null;
+
+    function selectHall(card) {
+        document.querySelectorAll('.hall-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedHall = {
+            id:    parseInt(card.dataset.id),
+            name:  card.dataset.name,
+            price: parseFloat(card.dataset.price),
+        };
+        document.getElementById('fHallId').value = selectedHall.id;
+        updateTotal();
+    }
+
+    function updateTotal() {
+        if (!selectedHall) return;
+        let total = selectedHall.price;
+        const selected = [];
+        document.querySelectorAll('.module-item input:checked').forEach(cb => {
+            const price = parseFloat(cb.dataset.price);
+            total += price;
+            selected.push({
+                type:  cb.dataset.type,
+                refId: parseInt(cb.value),
+                name:  cb.dataset.name,
+                price: price,
+            });
+        });
+        document.getElementById('liveTotal').textContent =
+            total.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+        document.getElementById('fTotalPrice').value = total.toFixed(2);
+        document.getElementById('fItems').value = JSON.stringify(selected);
+
+        const parts = [selectedHall.name];
+        if (selected.length) parts.push(`+${selected.length} Leistung${selected.length > 1 ? 'en' : ''}`);
+        document.getElementById('priceSummary').textContent = parts.join(' ');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function() {
+        const rawItems = document.getElementById('fItems').value;
+        try {
+            document.getElementById('fItems').value = JSON.stringify(JSON.parse(rawItems || '[]'));
+        } catch (_) {
+            document.getElementById('fItems').value = '[]';
+        }
+    });
+
+    // Datum aus URL-Parameter vorausfüllen (von /verfuegbarkeit)
+    const urlDate = new URLSearchParams(window.location.search).get('date');
+    if (urlDate) {
+        const dateInput = document.getElementById('eventDateInput');
+        if (dateInput) dateInput.value = urlDate;
+    }
+
+    // Datum-Validierung gegen gebuchte Tage
+    let bookedDatesSet = new Set();
+    async function loadBookedDates(dateStr) {
+        const [year, month] = dateStr.split('-');
+        try {
+            const r = await fetch(`/api/configurator/bookings/availability?year=${year}&month=${parseInt(month)}`);
+            if (r.ok) { const d = await r.json(); bookedDatesSet = new Set(d.booked || []); }
+        } catch (_) {}
+    }
+    document.getElementById('eventDateInput')?.addEventListener('change', async function() {
+        if (!this.value) return;
+        await loadBookedDates(this.value);
+        const warn = document.getElementById('dateWarning');
+        if (bookedDatesSet.has(this.value)) {
+            warn.style.display = 'block';
+            document.getElementById('submitBooking').disabled = true;
+        } else {
+            warn.style.display = 'none';
+            document.getElementById('submitBooking').disabled = false;
+        }
+    });
+
+    // Einzelne Location automatisch auswählen
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.querySelector('.hall-card');
+        if (card) selectHall(card);
+        // Datum aus URL nach DOMContentLoaded setzen (damit min-Attribut gesetzt ist)
+        if (urlDate) {
+            const di = document.getElementById('eventDateInput');
+            if (di) { di.value = urlDate; di.dispatchEvent(new Event('change')); }
+        }
+    });
+</script>

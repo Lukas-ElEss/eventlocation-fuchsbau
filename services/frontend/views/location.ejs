@@ -1,0 +1,66 @@
+<div class="location-page">
+    <div class="page-header">
+        <h1>Anfahrt & Lage</h1>
+        <p>Fuchsbau · Wilhelmstraße 94 · 72764 Reutlingen · 1. OG</p>
+    </div>
+
+    <div class="location-layout">
+        <!-- Karte -->
+        <div class="map-wrap">
+            <iframe
+                src="<%= mapsUrl %>"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                loading="lazy"
+                allowfullscreen
+                title="Fuchsbau Reutlingen – Karte">
+            </iframe>
+        </div>
+
+        <!-- Infos -->
+        <div class="location-info">
+            <div class="info-block">
+                <h2>Adresse</h2>
+                <p>
+                    Fuchsbau<br>
+                    Wilhelmstraße 94 · 1. OG<br>
+                    72764 Reutlingen
+                </p>
+            </div>
+
+            <div class="info-block">
+                <h2>Mit dem Auto</h2>
+                <p>Über die B28 oder B312 nach Reutlingen Stadtmitte. Parkhäuser in der Nähe: Parkhaus Stadtmitte (ca. 5 min zu Fuß).</p>
+            </div>
+
+            <div class="info-block">
+                <h2>Mit Bus & Bahn</h2>
+                <p>S-Bahn S1 bis Reutlingen Hauptbahnhof (ca. 10 min zu Fuß). Buslinien 1, 5, 7 bis Haltestelle Stadtmitte.</p>
+            </div>
+
+            <div class="info-block">
+                <h2>Barrierefreiheit</h2>
+                <p>Der Fuchsbau befindet sich im 1. Obergeschoss. Ein Personenaufzug und barrierefreie WCs sind vorhanden.</p>
+            </div>
+
+            <div class="info-block">
+                <h2>Kontakt</h2>
+                <p>
+                    Für Rückfragen zur Anreise oder Buchung:<br>
+                    <a href="mailto:info@fuchsbau-reutlingen.de" class="location-link">info@fuchsbau-reutlingen.de</a>
+                </p>
+            </div>
+
+            <a href="/konfigurator" class="btn-accent btn-block" style="margin-top:1.5rem">Event buchen</a>
+        </div>
+    </div>
+
+    <!-- Google Maps Hinweis -->
+    <div class="map-hint">
+        <p>
+            Die Karte zeigt den ungefähren Standort. Für eine präzisere Ansicht:
+            <a href="https://www.google.com/maps/search/Wilhelmstraße+94,+72764+Reutlingen" target="_blank" rel="noopener" class="location-link">In Google Maps öffnen ↗</a>
+        </p>
+    </div>
+</div>

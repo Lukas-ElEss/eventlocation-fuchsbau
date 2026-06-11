@@ -1,0 +1,120 @@
+<%
+const heroVideo = assets?.categories?.video?.[0] || null;
+const images    = assets?.categories?.image || [];
+%>
+
+<!-- HERO -->
+<div class="hero-section">
+    <div class="hero-bg">
+        <% if (heroVideo) { %>
+            <iframe src="<%= heroVideo.url %>?autoplay=1&mute=1&loop=1&controls=0"
+                    title="Fuchsbau Imagevideo"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen></iframe>
+        <% } else { %>
+            <div class="hero-fallback"></div>
+        <% } %>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+        <h1>Fuchs<span>bau</span></h1>
+        <p>Deine Eventlocation in Reutlingen — Lounge, Multifunktionsraum und Dachterrasse für bis zu 199 Personen.</p>
+        <div class="hero-actions">
+            <a href="/konfigurator" class="btn-accent">Event buchen</a>
+            <a href="/impressionen" class="btn-outline">Impressionen ansehen</a>
+        </div>
+    </div>
+    <a href="#ueber-uns" class="scroll-arrow"><span></span><span></span></a>
+</div>
+
+<!-- WETTER -->
+<% if (weather) { %>
+<div class="weather-bar">
+    <div class="weather-inner">
+        <span class="weather-icon"><%= weather.icon %></span>
+        <span class="weather-info">
+            <strong><%= weather.location %></strong>
+            &nbsp;·&nbsp; <%= weather.temperature %> °C
+            &nbsp;·&nbsp; <%= weather.label %>
+            &nbsp;·&nbsp; Wind: <%= weather.windspeed %> km/h
+        </span>
+        <span class="weather-hint">Aktuell<% if (weather.cached) { %> (gecacht)<% } %></span>
+    </div>
+</div>
+<% } %>
+
+<!-- ÜBER UNS -->
+<section id="ueber-uns" class="promo-section">
+    <div class="promo-gallery reveal-left">
+        <% if (images.length > 0) { %>
+            <div class="gallery-slider">
+                <div class="slider-wrapper" id="heroSlider">
+                    <% images.slice(0, 4).forEach((img, i) => { %>
+                        <div class="slide <%= i === 0 ? 'active' : '' %>">
+                            <img src="<%= img.url %>" alt="<%= img.title %>" loading="lazy">
+                        </div>
+                    <% }) %>
+                </div>
+                <button class="slider-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="slider-arrow next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+        <% } else { %>
+            <div class="gallery-placeholder">
+                <span>Impressionen werden geladen …</span>
+            </div>
+        <% } %>
+    </div>
+    <div class="promo-info reveal-right">
+        <h2>Eine Location. Unzählige Möglichkeiten.</h2>
+        <p>Ob Firmenfeier, Geburtstag, Konzert oder Networking-Event — der Fuchsbau in der Wilhelmstraße 94 bietet den perfekten Rahmen. Drei Bereiche, modernste Technik, Panorama-Dachterrasse und ein persönliches Team.</p>
+        <a href="/konfigurator" class="btn-accent">Jetzt buchen</a>
+    </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights-section">
+    <h2 class="section-title">Warum der Fuchsbau?</h2>
+    <div class="highlights-grid">
+        <div class="highlight-card reveal-up">
+            <div class="highlight-icon">👥</div>
+            <h3>Bis zu 199 Personen</h3>
+            <p>Lounge, Multifunktionsraum und Dachterrasse — flexibel kombinierbar für jede Veranstaltungsgröße.</p>
+        </div>
+        <div class="highlight-card reveal-up">
+            <div class="highlight-icon">🎶</div>
+            <h3>Technik inklusive</h3>
+            <p>Lautsprecher, Leinwand & Beamer sind im Mietpreis enthalten. HiFi-Upgrade auf Wunsch zubuchbar.</p>
+        </div>
+        <div class="highlight-card reveal-up">
+            <div class="highlight-icon">🌿</div>
+            <h3>Dachterrasse</h3>
+            <p>Einzigartiger Panoramablick über Reutlingen. Ideal für Sommerabende und Open-Air-Veranstaltungen.</p>
+        </div>
+        <div class="highlight-card reveal-up">
+            <div class="highlight-icon">♿</div>
+            <h3>Barrierefrei</h3>
+            <p>Personenaufzug, barrierefreie WCs und stufenloser Zugang — für alle Gäste erreichbar.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Scroll-Reveal
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el => observer.observe(el));
+
+    // Slider
+    let current = 0;
+    const slides = document.querySelectorAll('#heroSlider .slide');
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        current = (n + slides.length) % slides.length;
+        slides[current]?.classList.add('active');
+    }
+    function changeSlide(step) { showSlide(current + step); resetTimer(); }
+    let timer = setInterval(() => changeSlide(1), 5000);
+    function resetTimer() { clearInterval(timer); timer = setInterval(() => changeSlide(1), 5000); }
+</script>
